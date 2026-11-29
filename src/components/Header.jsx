@@ -8,6 +8,7 @@ import { SITE, telLink } from '../config';
 const links = [
   { to: '/services', label: 'Services' },
   { to: '/pricing', label: 'Pricing' },
+  { to: '/offer', label: 'Offer' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ];

@@ -9,6 +9,8 @@ import { aiFaqs } from '../data/plans';
 import { services } from '../data/services';
 import { MPESA, upcomingWork } from '../data/work';
 import { faqJsonLd } from '../data/company';
+import { foundingOpen } from '../data/offer';
+import { FOUNDING_SPOTS_LEFT, FOUNDING_SPOTS_TOTAL } from '../config';
 import Aurora from '../components/reactbits/Aurora';
 import BlurText from '../components/reactbits/BlurText';
 import CircularText from '../components/reactbits/CircularText';
@@ -94,6 +96,15 @@ export default function Home() {
         />
         <div className="container hero-grid">
           <div className="hero-copy">
+            <Link to="/offer" className="hero-banner">
+              <span className="hero-banner-tag">{foundingOpen ? 'Founding offer' : 'New'}</span>
+              <span>
+                {foundingOpen
+                  ? `AI assistant for your shop: ${FOUNDING_SPOTS_LEFT} of ${FOUNDING_SPOTS_TOTAL} spots left`
+                  : 'AI assistant for your shop: free demo'}
+              </span>
+              <Arrow />
+            </Link>
             <span className="eyebrow">AI agency · Kenya</span>
             <h1>
               Your business answers customers and takes <span className="hl-gold">{MPESA} orders</span>,{' '}

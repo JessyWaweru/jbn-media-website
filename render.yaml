@@ -18,6 +18,9 @@ services:
         source: /work/goherbal-whatsapp
         destination: /work/goherbal-whatsapp/index.html
       - type: rewrite
+        source: /offer
+        destination: /offer/index.html
+      - type: rewrite
         source: /partners
         destination: /partners/index.html
       - type: rewrite

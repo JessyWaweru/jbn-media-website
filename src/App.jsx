@@ -14,6 +14,7 @@ const WorkGoHerbal = lazy(() => import('./pages/WorkGoHerbal'));
 const WorkGoHerbalWhatsApp = lazy(() => import('./pages/WorkGoHerbalWhatsApp'));
 const Partners = lazy(() => import('./pages/Partners'));
 const Results = lazy(() => import('./pages/Results'));
+const Offer = lazy(() => import('./pages/Offer'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="work/goherbal-whatsapp" element={<WorkGoHerbalWhatsApp />} />
         <Route path="partners" element={<Partners />} />
         <Route path="results" element={<Results />} />
+        <Route path="offer" element={<Offer />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

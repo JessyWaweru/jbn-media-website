@@ -7,6 +7,7 @@ import { allies, goherbal, goherbalWhatsapp, revenue } from './src/data/work.js'
 import { FOUNDER, companyFaqs, lowerFirst, faqJsonLd, goherbalJsonLd, siteJsonLd } from './src/data/company.js';
 import { aiFaqs } from './src/data/plans.js';
 import { services } from './src/data/services.js';
+import { offer } from './src/data/offer.js';
 
 // Page copy uses a non-breaking hyphen in "M-Pesa"; plain text files and meta tags get the normal one.
 const plain = (s) => s.replace(/\u2011/g, '-');
@@ -15,6 +16,13 @@ const plain = (s) => s.replace(/\u2011/g, '-');
 // tags in the HTML file. For pages that need their own preview, write a copy of index.html with
 // those tags filled in at dist/<route>/index.html. render.yaml points each route at its file.
 const previews = [
+  {
+    route: offer.path,
+    title: `${offer.title} | JBN Media`,
+    ogTitle: offer.ogTitle,
+    description: offer.seoDescription,
+    image: { src: offer.poster, ...offer.posterSize, alt: offer.posterAlt },
+  },
   {
     route: goherbal.path,
     title: `${goherbal.seoTitle} | JBN Media`,
@@ -81,6 +89,7 @@ function llmsTxt() {
     '## Common questions',
     ...[...companyFaqs, ...aiFaqs].flatMap((f) => [`### ${f.q}`, f.a, '']),
     '## Pages',
+    page('Founding offer', offer.path, offer.seoDescription),
     page('Pricing', '/pricing', 'Published package prices in KES'),
     page('Services', '/services', 'WhatsApp and website AI assistants, websites, M-Pesa payments, Chama/SACCO systems, document automation and marketing'),
     page('GoHerbal case study', goherbal.path, goherbal.seoDescription),
@@ -114,7 +123,7 @@ function previewPages() {
         html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
         html = setTag(html, 'name', 'description', p.description);
         html = setTag(html, 'property', 'og:type', p.type || 'website');
-        html = setTag(html, 'property', 'og:title', p.title);
+        html = setTag(html, 'property', 'og:title', p.ogTitle || p.title);
         html = setTag(html, 'property', 'og:description', p.description);
         html = setTag(html, 'property', 'og:url', url);
         if (p.image) {

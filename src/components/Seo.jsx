@@ -33,7 +33,8 @@ function setJsonLd(data) {
   el.textContent = JSON.stringify({ '@context': 'https://schema.org', ...data });
 }
 
-export default function Seo({ title, description, image = DEFAULT_IMAGE, jsonLd }) {
+// ogTitle overrides the link-preview title (otherwise it's the page title with "| JBN Media").
+export default function Seo({ title, ogTitle, description, image = DEFAULT_IMAGE, jsonLd }) {
   const { pathname } = useLocation();
   useEffect(() => {
     const fullTitle = title ? `${title} | JBN Media` : 'JBN Media | AI Assistants, Websites & M-Pesa for Kenyan Businesses';
@@ -43,7 +44,7 @@ export default function Seo({ title, description, image = DEFAULT_IMAGE, jsonLd 
       setMeta('meta[name="description"]', 'content', description);
       setMeta('meta[property="og:description"]', 'content', description);
     }
-    setMeta('meta[property="og:title"]', 'content', fullTitle);
+    setMeta('meta[property="og:title"]', 'content', ogTitle || fullTitle);
     setMeta('meta[property="og:url"]', 'content', url);
     setMeta('meta[property="og:image"]', 'content', `${SITE.url}${image.src}`);
     setMeta('meta[property="og:image:width"]', 'content', String(image.width));
@@ -51,6 +52,6 @@ export default function Seo({ title, description, image = DEFAULT_IMAGE, jsonLd 
     setMeta('meta[property="og:image:alt"]', 'content', image.alt || '');
     setMeta('link[rel="canonical"]', 'href', url);
     setJsonLd(jsonLd);
-  }, [title, description, pathname, image.src, image.width, image.height, image.alt, jsonLd]);
+  }, [title, ogTitle, description, pathname, image.src, image.width, image.height, image.alt, jsonLd]);
   return null;
 }
