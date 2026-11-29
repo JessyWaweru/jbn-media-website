@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Seo from '../components/Seo';
 import WaButton from '../components/WaButton';
 import Faq from '../components/Faq';
@@ -33,6 +34,13 @@ function OfferButton({ className = '' }) {
 }
 
 export default function Offer() {
+  // The page has its own WhatsApp buttons, so hide the site's floating WhatsApp button and the
+  // chat bubble here: on phones they sat over the demo video. See .hide-floats in styles.css.
+  useEffect(() => {
+    document.documentElement.classList.add('hide-floats');
+    return () => document.documentElement.classList.remove('hide-floats');
+  }, []);
+
   return (
     <>
       <Seo
@@ -116,7 +124,9 @@ export default function Offer() {
                         <span className="plan-amount">{o.amount}</span>
                         <span className="plan-unit">{o.unit}</span>
                       </p>
-                      <p className="founding-extra">{o.extra}</p>
+                      <ul className="founding-lines">
+                        {o.lines.map((l) => (<li key={l}>{l}</li>))}
+                      </ul>
                     </div>
                   ))}
                 </div>

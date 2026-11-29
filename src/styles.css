@@ -998,3 +998,10 @@ html { overflow-x: clip; }
 .offer-final > * { min-width: 0; }
 .offer-final .btn { white-space: normal; text-align: center; width: 100%; }
 @media (min-width: 480px) { .offer-final .btn { width: auto; } }
+.founding-lines { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.founding-lines li { font-weight: 700; color: var(--ink); }
+.founding-lines li + li { font-weight: 600; color: var(--text); font-size: 0.95rem; }
+
+/* /offer has its own WhatsApp buttons: hide the floating WhatsApp button and the AI chat bubble
+   (its host element carries data-jbnchat) so nothing covers the demo video on phones. */
+.hide-floats .wa-float, .hide-floats [data-jbnchat] { display: none !important; }

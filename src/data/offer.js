@@ -18,7 +18,13 @@ export const offer = {
   posterAlt: 'Demo of the JBN Media AI chat assistant on the GoHerbal website, answering questions about products, prices and delivery.',
   regular: { setup: '30,000', monthly: '6,000' },
   options: [
-    { id: 'a', name: 'Option A', amount: '9,900', unit: 'setup', extra: '+ KES 3,500/month' },
-    { id: 'b', name: 'Option B: pay per order', amount: '50', unit: 'per order the assistant closes', extra: 'KES 1,500/month minimum' },
+    { id: 'a', name: 'Option A', amount: '9,900', unit: 'setup', lines: ['+ KES 3,500/month'] },
+    {
+      id: 'b',
+      name: 'Option B: pay per order',
+      amount: '0',
+      unit: 'setup',
+      lines: ['KES 50 per order the assistant closes', 'KES 1,500/month minimum', '3-month minimum term'],
+    },
   ],
 };
